@@ -1,0 +1,1081 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Wedding | A Golden Celebration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #d6b46a;
+  --light-gold: #f5dfa0;
+  --black: #090909;
+  --soft-black: #141414;
+  --cream: #f8f0df;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+button { font: inherit; }
+
+.gold { color: var(--gold); }
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.section {
+  padding: 100px 7%;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #c9c0ae;
+  font-size: .85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 45px;
+}
+
+.gold-line {
+  width: 75px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+/* INTRO ENVELOPE */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background:
+    radial-gradient(circle at center, #292016 0%, #090909 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-heading {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.envelope {
+  width: min(340px, 85vw);
+  height: 220px;
+  position: relative;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 15px 30px #000);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #302315;
+  border: 1px solid var(--gold);
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #4c3820, #20170e);
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+  border-bottom: 1px solid var(--gold);
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #75572d, #342313);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-letter {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  height: 85%;
+  top: 8%;
+  background: var(--cream);
+  color: #21190f;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 1.2s .5s ease;
+}
+
+.envelope.open .envelope-letter {
+  transform: translateY(-115px);
+}
+
+.letter-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #a17a34;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 53px;
+  height: 53px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f5dfa0, #a47b32);
+  color: #37250f;
+  display: grid;
+  place-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  box-shadow: 0 0 20px #d6b46a66;
+  transition: opacity .5s;
+}
+
+.envelope.open .seal { opacity: 0; }
+
+.tap-text {
+  color: #e4cf9e;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 65px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+/* FLOWER PARTICLES */
+
+#petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  color: var(--gold);
+  opacity: .7;
+  animation: fall linear infinite;
+  text-shadow: 0 0 8px #d6b46a66;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-30px) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(600deg); }
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  background:
+    linear-gradient(#0009, #000a),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: rise 1.5s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-small {
+  letter-spacing: 6px;
+  font-size: 12px;
+  color: var(--light-gold);
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(4rem, 12vw, 8.5rem);
+  color: var(--light-gold);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 20px 0;
+  text-shadow: 0 5px 25px #000;
+}
+
+.hero-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  letter-spacing: 5px;
+  color: white;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 14px 30px;
+  border: 1px solid var(--gold);
+  color: var(--light-gold);
+  text-decoration: none;
+  letter-spacing: 3px;
+  font-size: 11px;
+  transition: .4s;
+}
+
+.hero-button:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+/* NAVIGATION */
+
+nav {
+  background: #0d0d0d;
+  border-bottom: 1px solid #d6b46a55;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav a {
+  color: #e6d5b2;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+/* COUPLE */
+
+.couple-grid {
+  display: grid;
+  grid-template-columns: 1fr 100px 1fr;
+  gap: 25px;
+  max-width: 950px;
+  margin: auto;
+  align-items: center;
+}
+
+.couple-card {
+  padding: 20px;
+  border: 1px solid #d6b46a55;
+  background: linear-gradient(145deg, #17130e, #0a0a0a);
+  transform-style: preserve-3d;
+  transition: transform .8s;
+}
+
+.couple-card:hover {
+  transform: rotateY(8deg) translateY(-8px);
+}
+
+.couple-card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  filter: saturate(.75);
+}
+
+.couple-card h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+  color: var(--gold);
+  margin-top: 20px;
+  font-weight: 400;
+}
+
+.couple-card p {
+  font-size: 11px;
+  color: #b9ad98;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 70px;
+  color: var(--gold);
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  background:
+    linear-gradient(#080808e8, #080808e8),
+    url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=80')
+    center/cover fixed;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  width: 125px;
+  padding: 25px 10px;
+  border: 1px solid var(--gold);
+  background: #100e0bd9;
+}
+
+.time-box span {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 43px;
+  color: var(--light-gold);
+}
+
+.time-box small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c7b58f;
+}
+
+#countdown-message {
+  margin-top: 25px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+/* EVENTS */
+
+.events {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.event-card {
+  padding: 40px 20px;
+  border: 1px solid #d6b46a66;
+  background: linear-gradient(150deg, #1b1710, #0c0c0c);
+  transition: .5s;
+  transform-style: preserve-3d;
+}
+
+.event-card:hover {
+  transform: perspective(800px) rotateY(10deg) translateY(-8px);
+  box-shadow: 0 15px 35px #000;
+}
+
+.event-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.event-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.event-card p {
+  font-size: 12px;
+  color: #c5bba9;
+  line-height: 2;
+}
+
+/* GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.gallery-item {
+  height: 300px;
+  overflow: hidden;
+  border: 1px solid #d6b46a66;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s, filter .8s;
+  filter: brightness(.8);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.12) rotateY(5deg);
+  filter: brightness(1);
+}
+
+/* LIGHTBOX */
+
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: #000e;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+#lightbox.show { display: flex; }
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  border: 2px solid var(--gold);
+  animation: zoomIn .4s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.close-lightbox {
+  position: absolute;
+  right: 25px;
+  top: 15px;
+  color: var(--gold);
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* FLIP INVITATION */
+
+.flip-container {
+  perspective: 1200px;
+  width: min(350px, 90vw);
+  height: 260px;
+  margin: auto;
+  cursor: pointer;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform .9s;
+  transform-style: preserve-3d;
+}
+
+.flip-container.flipped .flip-card {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 1px solid var(--gold);
+  background: linear-gradient(145deg, #2b2114, #090909);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.flip-front h3 {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
+  font-size: 50px;
+  font-weight: 400;
+}
+
+.flip-front p, .flip-back p {
+  color: #d7c7a5;
+  letter-spacing: 2px;
+  font-size: 11px;
+  line-height: 2;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-back h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.flip-hint {
+  margin-top: 18px;
+  color: #a99b80;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* VENUE */
+
+.venue {
+  background: linear-gradient(145deg, #18130d, #080808);
+  border-top: 1px solid #d6b46a55;
+  border-bottom: 1px solid #d6b46a55;
+}
+
+.venue p {
+  line-height: 2.2;
+  color: #d1c4ac;
+  font-size: 13px;
+}
+
+.venue-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 13px 25px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 65px 20px;
+  text-align: center;
+  background: #050505;
+}
+
+footer h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+footer p {
+  color: #9c917d;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+  .section { padding: 75px 6%; }
+
+  nav {
+    gap: 15px;
+    padding: 15px 8px;
+  }
+
+  nav a { font-size: 9px; }
+
+  .couple-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    gap: 15px;
+  }
+
+  .ampersand { font-size: 45px; }
+
+  .couple-card img { height: 280px; }
+
+  .events { grid-template-columns: 1fr; }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .gallery-item { height: 210px; }
+
+  .time-box { width: 105px; }
+
+  .time-box span { font-size: 35px; }
+
+  .hero { min-height: 90vh; }
+
+  .countdown-section { background-attachment: scroll; }
+}
+
+@media(max-width: 380px) {
+  .gallery-item { height: 160px; }
+  .time-box { width: 85px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING ENVELOPE -->
+<div id="intro">
+  <div class="intro-heading">YOU ARE CORDIALLY INVITED</div>
+
+  <div class="envelope" id="envelope" onclick="openInvitation()">
+    <div class="envelope-back"></div>
+
+    <div class="envelope-letter">
+      <div style="font-size:10px;letter-spacing:3px">THE WEDDING OF</div>
+      <div class="letter-names">Aarav & Ananya</div>
+      <div style="font-size:9px;letter-spacing:2px">2027</div>
+    </div>
+
+    <div class="envelope-flap"></div>
+    <div class="envelope-front"></div>
+    <div class="seal">A</div>
+  </div>
+
+  <div class="tap-text">✦ CLICK TO OPEN YOUR INVITATION ✦</div>
+</div>
+
+<!-- FALLING FLOWERS -->
+<div id="petals"></div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-small">TOGETHER WITH OUR FAMILIES</div>
+
+    <h1>Aarav <span style="font-size:.5em">&</span> Ananya</h1>
+
+    <div class="gold-line"></div>
+
+    <div class="hero-date">14 · FEBRUARY · 2027</div>
+
+    <p style="margin-top:22px;letter-spacing:3px;font-size:11px">
+      TWO HEARTS · ONE BEAUTIFUL JOURNEY
+    </p>
+
+    <a href="#couple" class="hero-button">EXPLORE OUR INVITATION</a>
+  </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#couple">COUPLE</a>
+  <a href="#countdown">COUNTDOWN</a>
+  <a href="#events">EVENTS</a>
+  <a href="#gallery">GALLERY</a>
+  <a href="#venue">VENUE</a>
+</nav>
+
+<!-- COUPLE -->
+<section class="section" id="couple">
+  <div class="reveal">
+    <h2 class="section-title">The Happy Couple</h2>
+    <p class="section-subtitle">Two souls, one destiny</p>
+  </div>
+
+  <div class="couple-grid reveal">
+    <div class="couple-card">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="Groom portrait">
+      <h3>Aarav</h3>
+      <p>THE GROOM</p>
+    </div>
+
+    <div class="ampersand">&</div>
+
+    <div class="couple-card">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85" alt="Bride portrait">
+      <h3>Ananya</h3>
+      <p>THE BRIDE</p>
+    </div>
+  </div>
+
+  <p class="reveal" style="max-width:650px;margin:45px auto 0;line-height:2;color:#c5bba9;font-size:13px">
+    With the blessings of our families, we invite you to celebrate
+    the beginning of our forever. Your presence will make our day
+    even more special.
+  </p>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="section countdown-section" id="countdown">
+  <div class="reveal">
+    <h2 class="section-title">Counting Every Moment</h2>
+    <p class="section-subtitle">Until we say I do</p>
+  </div>
+
+  <div class="countdown reveal">
+    <div class="time-box">
+      <span id="days">00</span>
+      <small>DAYS</small>
+    </div>
+
+    <div class="time-box">
+      <span id="hours">00</span>
+      <small>HOURS</small>
+    </div>
+
+    <div class="time-box">
+      <span id="minutes">00</span>
+      <small>MINUTES</small>
+    </div>
+
+    <div class="time-box">
+      <span id="seconds">00</span>
+      <small>SECONDS</small>
+    </div>
+  </div>
+
+  <p id="countdown-message"></p>
+</section>
+
+<!-- EVENTS -->
+<section class="section" id="events">
+  <div class="reveal">
+    <h2 class="section-title">Wedding Celebrations</h2>
+    <p class="section-subtitle">A day full of love and traditions</p>
+  </div>
+
+  <div class="events reveal">
+    <div class="event-card">
+      <div class="event-icon">✦</div>
+      <h3>Mehendi</h3>
+      <p>13 February 2027<br>11:00 AM onwards<br>Garden Courtyard</p>
+    </div>
+
+    <div class="event-card">
+      <div class="event-icon">❋</div>
+      <h3>Sangeet</h3>
+      <p>13 February 2027<br>7:00 PM onwards<br>Grand Ballroom</p>
+    </div>
+
+    <div class="event-card">
+      <div class="event-icon">♕</div>
+      <h3>Wedding</h3>
+      <p>14 February 2027<br>7:00 PM onwards<br>Royal Celebration Hall</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="section" id="gallery">
+  <div class="reveal">
+    <h2 class="section-title">Our Beautiful Memories</h2>
+    <p class="section-subtitle">A glimpse into our journey</p>
+  </div>
+
+  <div class="gallery reveal">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Wedding celebration">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=85" alt="Wedding couple">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85" alt="Wedding details">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85" alt="Wedding decoration">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=900&q=85" alt="Wedding flowers">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85" alt="Wedding rings">
+    </div>
+  </div>
+</section>
+
+<!-- 3D FLIP CARD -->
+<section class="section">
+  <div class="reveal">
+    <h2 class="section-title">A Special Invitation</h2>
+    <p class="section-subtitle">A little message from our hearts</p>
+  </div>
+
+  <div class="flip-container reveal" id="flipContainer"
+       onclick="this.classList.toggle('flipped')">
+
+    <div class="flip-card">
+      <div class="flip-front">
+        <h3>With Love</h3>
+        <div class="gold-line"></div>
+        <p>OUR WEDDING INVITATION</p>
+      </div>
+
+      <div class="flip-back">
+        <h3>Dear Friends & Family</h3>
+        <p>
+          Your love, blessings and presence are the most precious
+          gifts we could ask for. Please join us as we begin our
+          beautiful journey together.
+        </p>
+        <p class="gold" style="margin-top:15px">WITH LOVE, AARAV & ANANYA</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="flip-hint">✦ CLICK THE CARD TO FLIP ✦</p>
+</section>
+
+<!-- VENUE -->
+<section class="section venue" id="venue">
+  <div class="reveal">
+    <h2 class="section-title">The Wedding Venue</h2>
+    <p class="section-subtitle">Where our forever begins</p>
+
+    <p>
+      ROYAL CELEBRATION HALL<br>
+      Palace Road, Mumbai, Maharashtra<br>
+      India
+    </p>
+
+    <a class="venue-link"
+       href="https://www.google.com/maps/search/?api=1&query=Royal+Celebration+Hall+Mumbai"
+       target="_blank" rel="noopener">
+      VIEW LOCATION ↗
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2>Aarav & Ananya</h2>
+  <div class="gold-line"></div>
+  <p>14 FEBRUARY 2027 · FOREVER BEGINS</p>
+  <p style="margin-top:30px">MADE WITH ♥ AND GOLDEN MEMORIES</p>
+</footer>
+
+<!-- IMAGE LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <span class="close-lightbox" onclick="closeLightbox()">×</span>
+  <img id="lightbox-image" src="" alt="Expanded wedding photograph">
+</div>
+
+<script>
+
+/* 1. ENVELOPE OPENING */
+
+let invitationOpened = false;
+
+function openInvitation() {
+  if (invitationOpened) return;
+
+  invitationOpened = true;
+
+  document.getElementById('envelope').classList.add('open');
+
+  setTimeout(() => {
+    document.getElementById('intro').classList.add('hide');
+    document.body.style.overflowX = 'hidden';
+  }, 1900);
+}
+
+
+/* 2. FALLING GOLDEN FLOWERS */
+
+const petalContainer = document.getElementById('petals');
+
+const flowerSymbols = ['✿', '❀', '✧', '❋', '✦'];
+
+function createPetal() {
+  const petal = document.createElement('span');
+
+  petal.className = 'petal';
+  petal.textContent =
+    flowerSymbols[Math.floor(Math.random() * flowerSymbols.length)];
+
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.fontSize = (12 + Math.random() * 18) + 'px';
+  petal.style.animationDuration = (6 + Math.random() * 8) + 's';
+  petal.style.animationDelay = Math.random() * 3 + 's';
+
+  petalContainer.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 15000);
+}
+
+for (let i = 0; i < 22; i++) {
+  setTimeout(createPetal, i * 250);
+}
+
+setInterval(createPetal, 500);
+
+
+/* 3. COUNTDOWN TIMER */
+
+// Change this date to your actual wedding date.
+// Format: YYYY-MM-DDTHH:MM:SS
+const weddingDate = new Date('2027-02-14T19:00:00');
+
+function updateCountdown() {
+  const now = new Date();
+  const difference = weddingDate.getTime() - now.getTime();
+
+  const message = document.getElementById('countdown-message');
+
+  if (difference <= 0) {
+    document.getElementById('days').textContent = '00';
+    document.getElementById('hours').textContent = '00';
+    document.getElementById('minutes').textContent = '00';
+    document.getElementById('seconds').textContent = '00';
+
+    message.textContent = 'THE CELEBRATION HAS BEGUN!';
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  document.getElementById('days').textContent =
+    String(days).padStart(2, '0');
+
+  document.getElementById('hours').textContent =
+    String(hours).padStart(2, '0');
+
+  document.getElementById('minutes').textContent =
+    String(minutes).padStart(2, '0');
+
+  document.getElementById('seconds').textContent =
+    String(seconds).padStart(2, '0');
+
+  message.textContent = 'EVERY SECOND BRINGS US CLOSER';
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+/* 4. PHOTO GALLERY LIGHTBOX */
+
+const galleryImages = document.querySelectorAll('.gallery-item img');
+
+galleryImages.forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lightbox-image').src = img.src;
+    document.getElementById('lightbox').classList.add('show');
+  });
+});
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeLightbox();
+  }
+});
+
+
+/* 5. SCROLL REVEAL ANIMATIONS */
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  revealObserver.observe(element);
+});
+
+</script>
+
+</body>
+</html>
